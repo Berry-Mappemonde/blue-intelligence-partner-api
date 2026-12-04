@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "blue_intelligence_partner",
+      "front_man": "blue_intelligence_assistant",
+      "aliases": [
+        "blue_intelligence_partner",
+        "blue_intelligence_assistant"
+      ],
+      "url": "blue_intelligence_partner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "blue_intelligence_partner"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

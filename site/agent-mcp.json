@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "blue_intelligence_partner",
+  "front_man": "blue_intelligence_assistant",
+  "available": false,
+  "reason": "No public MCP facade; the network runs in the browser and reads this site's API."
+}

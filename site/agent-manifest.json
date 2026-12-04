@@ -1,0 +1,81 @@
+{
+  "brand": "Blue Intelligence partner Assistant",
+  "networks": [
+    {
+      "name": "blue_intelligence_partner",
+      "front_man": "blue_intelligence_assistant",
+      "hocon": "./blue_intelligence_partner.network.json",
+      "description": "Finds marinas and official ports of entry near a position or in a country, and the EEZ of a position.",
+      "tags": [
+        "agentified-website",
+        "sailing",
+        "maritime-data"
+      ],
+      "sample_queries": [
+        "Which marinas are within 10 km of 43.29 N, 5.36 E?",
+        "What are the ports of entry of Martinique?",
+        "Which EEZ is the position 14.6 N, 61.0 W in?",
+        "Reserve a berth for me in the nearest marina."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local read actions only. Other agent sites may run this network and its shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "blue_intelligence_partner",
+    "front_man": "blue_intelligence_assistant",
+    "available": false,
+    "reason": "No public MCP facade; the network runs in the browser and reads this site's API."
+  },
+  "theme": {
+    "primary": "#00607a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "blue_intelligence_partner",
+        "front_man": "blue_intelligence_assistant",
+        "aliases": [
+          "blue_intelligence_partner",
+          "blue_intelligence_assistant"
+        ],
+        "url": "blue_intelligence_partner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_marinas_near",
+      "find_ports_of_entry",
+      "find_ports_of_entry_near",
+      "list_zones",
+      "find_eez_at"
+    ]
+  }
+}
