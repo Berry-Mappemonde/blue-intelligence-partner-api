@@ -1,7 +1,9 @@
-# Deployment (not done yet)
+# Deployment
 
-Nothing in this repository is deployed, and no DNS record has been changed. This page lists
-what to do once the owner gives the go.
+Deployed on 6 December 2026 as the Render free web service `blue-intelligence-partner-api`
+(`srv-dcar5d40916s73d75j3g`, Frankfurt), auto-deploying `main`:
+https://blue-intelligence-partner-api.onrender.com. The custom domain and its DNS record
+(Option A, steps 2 and 3) are still to do in the Render dashboard and at Cloudflare.
 
 The target host is `api.blueintelligence.online`. The service is one process, `uvicorn server.app:app`, that serves
 the API under `/api/` and the agentic website (the `site/` folder) at `/`. Agent sites must
