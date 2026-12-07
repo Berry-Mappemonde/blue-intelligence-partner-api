@@ -1,4 +1,5 @@
-# Render Blueprint. Not applied: deployment waits for the owner's go (docs/DEPLOY.md).
+# Render service definition for the live API at https://api.blueintelligence.online.
+# See docs/DEPLOY.md.
 services:
   - type: web
     name: blue-intelligence-partner-api
