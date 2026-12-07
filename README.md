@@ -6,10 +6,15 @@ Read-only partner API and open agentic website with the public maritime layers o
 It is a frozen, trimmed copy: it does not call Blue Intelligence at run time and does not
 write anywhere.
 
-Planned host: `https://api.blueintelligence.online` (not deployed yet, see
+Production: `https://api.blueintelligence.online` (live; see
 [docs/DEPLOY.md](docs/DEPLOY.md)).
 
 ## What it serves
+
+Every route below is public and keyless. `server/app.py` registers GET handlers only and
+has no API-key, bearer, or other credential check, so no endpoint needs a key. FastAPI's
+default schema routes (`/openapi.json`, `/docs`, `/redoc`) stay enabled and are keyless
+too.
 
 | Path | What |
 |---|---|
@@ -22,6 +27,13 @@ Planned host: `https://api.blueintelligence.online` (not deployed yet, see
 | `GET /api/zones/at?lat=&lon=` | EEZ containing a position, or high seas |
 | `GET /api/zones.geojson` | EEZ polygons (simplified) |
 | `/` | Agentic website: `agent-manifest.json`, `blue_intelligence_partner.network.json`, `links.json`, `bridge/action-bridge.html` |
+
+```
+curl -sS https://api.blueintelligence.online/api/health
+curl -sS "https://api.blueintelligence.online/api/marinas/near?lat=46.15&lon=-1.17&radius_km=10"
+```
+
+On 7 December 2026 both returned HTTP 200. The marina request sent no key.
 
 Every response carries `Access-Control-Allow-Origin: *` and answers `OPTIONS` preflights
 (GET and OPTIONS only, no credentials). The agent network `blue_intelligence_partner` shares
