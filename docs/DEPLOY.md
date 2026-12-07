@@ -1,31 +1,103 @@
 # Deployment
 
-Deployed on 6 December 2026 as the Render free web service `blue-intelligence-partner-api`
-(`srv-dcar5d40916s73d75j3g`, Frankfurt), auto-deploying `main`:
-https://blue-intelligence-partner-api.onrender.com. The custom domain and its DNS record
-(Option A, steps 2 and 3) are still to do in the Render dashboard and at Cloudflare.
+The partner API is live in production.
 
-The target host is `api.blueintelligence.online`. The service is one process, `uvicorn server.app:app`, that serves
-the API under `/api/` and the agentic website (the `site/` folder) at `/`. Agent sites must
-reach both on the same origin over HTTPS.
+| | |
+|---|---|
+| Base URL | `https://api.blueintelligence.online` |
+| Process | One process, `uvicorn server.app:app`, serves `/api/` and the agentic website (`site/`) at `/` |
+| Host | Render web service `blue-intelligence-partner-api` |
 
-## Option A: Render web service
+Agent sites reach the API and the website on this same HTTPS origin.
 
-1. Create a Render web service from this repository (Python runtime). `render.yaml` holds the
-   settings: build `pip install -r requirements.txt`, start
-   `uvicorn server.app:app --host 0.0.0.0 --port $PORT`, health check `/api/health`.
-2. In the service's Settings, add the custom domain `api.blueintelligence.online`.
-3. DNS, at the zone's registrar:
+`render.yaml` holds the service settings: build `pip install -r requirements.txt`, start
+`uvicorn server.app:app --host 0.0.0.0 --port $PORT`, health check `/api/health`.
 
-   | Name | Type | Value | TTL |
-   |---|---|---|---|
-   | `api.blueintelligence.online` | CNAME | `blue-intelligence-partner-api.onrender.com` (the exact name Render shows for the service) | 3600 |
+On 7 December 2026, `api.blueintelligence.online` was a CNAME to
+`blue-intelligence-partner-api.onrender.com`. `GET /api/health` on both names returned
+HTTP 200 and the same JSON body. Responses included `x-render-origin-server: uvicorn`.
+A request with `Origin: https://example.org` included `access-control-allow-origin: *`.
 
-4. Wait for Render to issue the TLS certificate, then check:
-   `curl -sI -H "Origin: https://example.org" https://api.blueintelligence.online/api/health`
-   must show `access-control-allow-origin: *`.
+## Access
 
-## Option B: Contabo VPS (Docker or systemd behind Caddy)
+Every endpoint is public and keyless. `server/app.py` registers GET routes only. It reads
+no API key, checks no `Authorization` header, and attaches no security dependency. This
+service has no keyed route. The same applies to FastAPI's default schema routes and to the
+static site mounted at `/`.
+
+| Method and path | Access |
+|---|---|
+| `GET /api/health` | public, no key |
+| `GET /api/marinas/near` | public, no key |
+| `GET /api/ports-of-entry` | public, no key |
+| `GET /api/ports-of-entry/near` | public, no key |
+| `GET /api/zones` | public, no key |
+| `GET /api/zones/at` | public, no key |
+| `GET /api/zones/{mrgid}` | public, no key |
+| `GET /api/zones.geojson` | public, no key |
+| `GET /openapi.json`, `GET /docs`, `GET /redoc` | public, no key |
+| `GET /` and the agent files under it | public, no key |
+
+`GET /api/ports-of-entry` requires a `country` ISO2 code or an `mrgid` in the query. With
+neither, the handler returns HTTP 400. The route stays keyless.
+
+## Examples
+
+```
+curl -sS https://api.blueintelligence.online/api/health
+curl -sS "https://api.blueintelligence.online/api/marinas/near?lat=46.15&lon=-1.17&radius_km=10"
+```
+
+On 7 December 2026 the health call returned HTTP 200:
+
+```
+{"status":"ok","marinas":31780,"portsOfEntry":1280,"zones":285,"eezPolygons":285}
+```
+
+The marina call, with no key, returned HTTP 200 and ten marinas within 10 km of 46.15 N, 1.17 W.
+The same day, these keyless GETs also returned HTTP 200: `/api/zones?q=martinique`,
+`/api/ports-of-entry?country=FR&limit=1`, `/api/zones/at?lat=14.6&lon=-61.0`, `/`,
+`/openapi.json`, `/docs`, and `/redoc`.
+
+## Settings
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PARTNER_ALLOWED_ORIGINS` | `*` | Comma-separated CORS origins. The data is public, so `*` is the intended value. |
+
+CORS allows `GET` and `OPTIONS` only, with no credentials. Recheck the live header with:
+
+```
+curl -sI -H "Origin: https://example.org" https://api.blueintelligence.online/api/health
+```
+
+The answer must include `access-control-allow-origin: *`.
+
+## Check from an agent site
+
+```
+node agentify-website/scripts/check_partner.mjs https://api.blueintelligence.online/blue_intelligence_partner --origin https://<calling site>
+```
+
+## Render (production)
+
+Production follows this layout:
+
+1. A Render web service from this repository (Python runtime), with the settings in
+   `render.yaml`.
+2. Custom domain `api.blueintelligence.online` on that service.
+3. DNS, in place on 7 December 2026:
+
+   | Name | Type | Value |
+   |---|---|---|
+   | `api.blueintelligence.online` | CNAME | `blue-intelligence-partner-api.onrender.com` |
+
+   `GET https://blue-intelligence-partner-api.onrender.com/api/health` returned the same
+   body as the custom domain.
+
+## Spare layout: Contabo VPS behind Caddy
+
+These steps stand by for a move off Render onto a Contabo VPS. The live host is the Render service above.
 
 1. On the VPS: `git clone`, `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt`,
    then run `uvicorn server.app:app --host 127.0.0.1 --port 8812` as a systemd service.
@@ -37,23 +109,11 @@ reach both on the same origin over HTTPS.
    }
    ```
 
-3. DNS:
+3. DNS, replacing the Render CNAME:
 
    | Name | Type | Value | TTL |
    |---|---|---|---|
    | `api.blueintelligence.online` | A | the VPS's public IPv4 address | 3600 |
    | `api.blueintelligence.online` | AAAA | the VPS's public IPv6 address, if it has one | 3600 |
 
-   Check that no other record (CNAME, old A) already exists for this name before adding it.
-
-## Settings
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `PARTNER_ALLOWED_ORIGINS` | `*` | Comma-separated CORS origins. The data is public, so `*` is the intended value. |
-
-## Check from an agent site
-
-```
-node agentify-website/scripts/check_partner.mjs https://api.blueintelligence.online/blue_intelligence_partner --origin https://<calling site>
-```
+   Remove the Render CNAME before adding these records. A name cannot keep both.
