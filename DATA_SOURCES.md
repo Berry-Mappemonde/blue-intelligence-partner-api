@@ -15,3 +15,20 @@ extraction from sources), `ia_sans_source` (AI-assisted, no source found), `non_
 
 Excluded: ProtectedSeas marine protected areas (license to confirm), `/api/funders`,
 `/api/projects`, `/api/science`, every private or internal file.
+
+## Refresh (how new world-run data gets in)
+
+The snapshot is refreshed only from the **live, promoted** collections, never from a run in
+progress or a failed run. `.github/workflows/refresh-snapshot.yml` (weekly, or by hand):
+
+1. GETs `https://www.blueintelligence.online/api/marinas`, `/api/poe/ports` and `/api/poe/zones`
+   (the endpoints that read the live collections; isolated world runs are not exposed there);
+2. runs `scripts/snapshot_guard.py`, which refuses the snapshot if a port name is a link or
+   Markdown fragment, an airport, a truncated lower-case fragment, if any field says `sample`,
+   `deterministic-heuristic` or `fallback`, if a port points to an unknown EEZ, if there are not
+   285 zones, or if ports or marinas drop by more than 2 %;
+3. opens a pull request with the new `data/` files when something changed beyond the timestamp.
+
+Merging that pull request is the promotion step for the partner API: Render redeploys `main`.
+Merge only after the world run behind the new rows has been validated and promoted in Blue
+Intelligence.
