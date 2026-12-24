@@ -11,7 +11,13 @@ Snapshot made with `scripts/build_snapshot.py` (GET only) on 2026-12-04 03:50 UT
 
 `status` tells how Blue Intelligence built the zone's ports-of-entry list: `ia` (AI-assisted
 extraction from sources), `ia_sans_source` (AI-assisted, no source found), `non_generee`
-(not generated yet). Ports carry a `validated` flag.
+(not generated yet). Ports carry a `validated` flag. The API clears it for a port without an https
+source link.
+
+`data/certified_ports.json` is not a copy of the live service. It lists the ports that a recorded
+run of the ports-of-entry engine proved from an official source (law, customs, immigration or port
+authority), with the exact quote, the https link, the position and the id of the run. The routes
+serve it only with `certified=true`. The weekly refresh below never changes this file.
 
 Excluded: ProtectedSeas marine protected areas (license to confirm), `/api/funders`,
 `/api/projects`, `/api/science`, every private or internal file.
