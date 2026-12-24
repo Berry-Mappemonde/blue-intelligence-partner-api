@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import math
 import os
+from collections.abc import Iterable
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from server.ports import certified_ports, frozen_ports
 from server.zee import eez_at, eez_count
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +29,7 @@ DATA = ROOT / "data"
 SITE = ROOT / "site"
 EARTH_KM = 6371.0088
 SEARCH_KEYS = ("name", "label", "geoname", "sovereign", "iso2")
+CERTIFIED_HELP = "Only the ports proven by a recorded run, each with its quote and its date."
 COAST_NOTE = (
     "Simplified Marine Regions v12 polygons: a point within a few miles of a coast"
     " or on land can read as high seas. Not for navigation."
@@ -70,13 +73,31 @@ def flat(feature: dict[str, Any]) -> dict[str, Any]:
     return {**feature["properties"], "lat": lat, "lon": lon}
 
 
+@lru_cache(maxsize=2)
+def port_records(certified: bool) -> list[dict[str, Any]]:
+    """Ports of entry as flat records: the frozen copy, or only the certified ports."""
+    if certified:
+        return certified_ports(load("certified_ports.json"), load("zones.json")["items"])
+    return frozen_ports([flat(feature) for feature in load("ports_of_entry.geojson")["features"]])
+
+
+def ports_answer(certified: bool, items: list[dict[str, Any]], count: int) -> dict[str, Any]:
+    """The body of both ports-of-entry routes, with the date of the list they read."""
+    source = load("certified_ports.json" if certified else "ports_of_entry.geojson")
+    return {
+        "attribution": source["attribution"],
+        "snapshot": source["snapshot"][:10],
+        "count": count,
+        "items": items,
+    }
+
+
 def nearest(
-    name: str, lat: float, lon: float, radius_km: float, limit: int
+    records: Iterable[dict[str, Any]], lat: float, lon: float, radius_km: float, limit: int
 ) -> list[dict[str, Any]]:
-    """Point features of one file within radius_km of a position, nearest first."""
+    """Flat records within radius_km of a position, nearest first."""
     found = []
-    for feature in load(name)["features"]:
-        record = flat(feature)
+    for record in records:
         km = distance_km(lat, lon, record["lat"], record["lon"])
         if km <= radius_km:
             found.append({**record, "distanceFromQueryKm": round(km, 2)})
@@ -103,9 +124,9 @@ def marinas_near(
     limit: int = Query(20, ge=1, le=100),
 ) -> dict[str, Any]:
     """Marinas (OpenStreetMap) near a position."""
-    items = nearest("marinas.geojson", lat, lon, radius_km, limit)
-    attribution = load("marinas.geojson")["attribution"]
-    return {"attribution": attribution, "count": len(items), "items": items}
+    marinas = load("marinas.geojson")
+    items = nearest(map(flat, marinas["features"]), lat, lon, radius_km, limit)
+    return {"attribution": marinas["attribution"], "count": len(items), "items": items}
 
 
 @app.get("/api/ports-of-entry")
@@ -113,23 +134,19 @@ def ports_of_entry(
     country: str | None = Query(None, min_length=2, max_length=2),
     mrgid: int | None = None,
     limit: int = Query(100, ge=1, le=500),
+    certified: bool = Query(False, description=CERTIFIED_HELP),
 ) -> dict[str, Any]:
     """Ports of entry, filtered by country ISO2 code or EEZ mrgid."""
     if not country and mrgid is None:
         raise HTTPException(status_code=400, detail="Give a country ISO2 code or an EEZ mrgid.")
     items = []
-    for feature in load("ports_of_entry.geojson")["features"]:
-        record = flat(feature)
+    for record in port_records(certified):
         if country and (record.get("country_iso2") or "").upper() != country.upper():
             continue
         if mrgid is not None and record.get("mrgid") != mrgid:
             continue
         items.append(record)
-    return {
-        "attribution": load("ports_of_entry.geojson")["attribution"],
-        "count": len(items),
-        "items": items[:limit],
-    }
+    return ports_answer(certified, items[:limit], len(items))
 
 
 @app.get("/api/ports-of-entry/near")
@@ -138,14 +155,11 @@ def ports_of_entry_near(
     lon: float = Query(..., ge=-180, le=180),
     radius_km: float = Query(100, gt=0, le=500),
     limit: int = Query(20, ge=1, le=100),
+    certified: bool = Query(False, description=CERTIFIED_HELP),
 ) -> dict[str, Any]:
     """Ports of entry near a position."""
-    items = nearest("ports_of_entry.geojson", lat, lon, radius_km, limit)
-    return {
-        "attribution": load("ports_of_entry.geojson")["attribution"],
-        "count": len(items),
-        "items": items,
-    }
+    items = nearest(port_records(certified), lat, lon, radius_km, limit)
+    return ports_answer(certified, items, len(items))
 
 
 @app.get("/api/zones")

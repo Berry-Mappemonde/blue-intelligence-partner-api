@@ -1,0 +1,474 @@
+{
+ "attribution": "Zones: Flanders Marine Institute — Marine Regions, Maritime Boundaries v12 (CC-BY 4.0) · Positions © OpenStreetMap contributors (ODbL) and World Port Index (NGA) · Proofs: official pages in source_urls",
+ "snapshot": "2026-12-24",
+ "run": "20261224-165929-3f0a2c",
+ "ports": [
+  {
+   "mrgid": 8312,
+   "name": "Nouméa Port",
+   "lat": -22.283333,
+   "lon": 166.433333,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://douane.gouv.nc/particuliers/formalites-douanieres-pour-les-navires-de-plaisance"
+   ],
+   "source_quote": "Tout propriétaire ou capitaine d'un navire de plaisance arrivant ou quittant la Nouvelle-Calédonie par la mer en provenance ou à destination de l'étranger doit se présenter au bureau de douane de Nouméa Port pour procéder à une déclaration dite de « clearance »."
+  },
+  {
+   "mrgid": 8338,
+   "name": "Port des Galets",
+   "lat": -20.9416237,
+   "lon": 55.2832238,
+   "position_kind": "marina",
+   "source_urls": [
+    "https://www.reunion.gouv.fr/index.php/contenu/telechargement/39644/295996/file/20170309%20-%20Arr%C3%AAt%C3%A9%20401-2017%20-%20Acc%C3%A8s%20plaisance.pdf"
+   ],
+   "source_quote": "Le maître de port de Port des Galets rend compte de l’escale et de la réalisation de ces formalités aux douanes, à la police aux frontières ainsi qu’aux autres maîtres de port de la Réunion."
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto Grande de S. Vicente",
+   "lat": 16.8893372,
+   "lon": -24.9941152,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "f) Fronteira marítima – Porto Grande de S. Vicente, situado na cidade do Mindelo;"
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto Vale de Cavaleiros",
+   "lat": 14.9195067,
+   "lon": -24.5029205,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "l) Fronteira marítima – Porto Vale de Cavaleiros, situado na Ilha do Fogo;"
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto da Praia",
+   "lat": 14.9115436,
+   "lon": -23.5006295,
+   "position_kind": "quay",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "e) Fronteira marítima – Porto da Praia, situado na cidade da Praia;"
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto de Furna",
+   "lat": 14.887681,
+   "lon": -24.6806088,
+   "position_kind": "town",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "m) Fronteira marítima – Porto de Furna, situado na Ilha Brava."
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto de Palmeiras",
+   "lat": 16.7584756,
+   "lon": -22.9811102,
+   "position_kind": "town",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "g) Fronteira marítima – Porto de Palmeiras, situado na Ilha do Sal;"
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto de Porto Inglês",
+   "lat": 15.1402815,
+   "lon": -23.2202107,
+   "position_kind": "quay",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "k) Fronteira marítima – Porto de Porto Inglês, situado na Ilha do Maio;"
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto de Porto Novo",
+   "lat": 17.0189775,
+   "lon": -25.065316,
+   "position_kind": "town",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "h) Fronteira marítima – Porto de Porto Novo, situado na Ilha de Santo Antão;"
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto de Sal Rei",
+   "lat": 16.1781106,
+   "lon": -22.9237922,
+   "position_kind": "quay",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "j) Fronteira marítima – Porto de Sal Rei, situado na Ilha da Boavista;"
+  },
+  {
+   "mrgid": 8362,
+   "name": "Porto do Tarrafal",
+   "lat": 16.566483,
+   "lon": -24.3567967,
+   "position_kind": "town",
+   "source_urls": [
+    "https://boe.incv.cv/Bulletins/DownloadAct?id=85465"
+   ],
+   "source_quote": "i) Fronteira marítima – Porto do Tarrafal, situado na Ilha de São Nicolau;"
+  },
+  {
+   "mrgid": 8364,
+   "name": "Arrecife (Lanzarote)",
+   "lat": 28.9639681,
+   "lon": -13.5499014,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2023-17072",
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-7617"
+   ],
+   "source_quote": "Puerto de Arrecife."
+  },
+  {
+   "mrgid": 8364,
+   "name": "La Luz (Las Palmas)",
+   "lat": 28.15,
+   "lon": -15.416667,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2023-17072",
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-7617"
+   ],
+   "source_quote": "Puerto de Las Palmas."
+  },
+  {
+   "mrgid": 8364,
+   "name": "Puerto de Santa Cruz de La Palma (La Palma)",
+   "lat": 28.6760756,
+   "lon": -17.7693034,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2023-17072",
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-7617"
+   ],
+   "source_quote": "Puerto de Santa Cruz de la Palma."
+  },
+  {
+   "mrgid": 8364,
+   "name": "Puerto del Rosario (Fuerteventura)",
+   "lat": 28.4993424,
+   "lon": -13.8599051,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2023-17072",
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-7617"
+   ],
+   "source_quote": "Puerto del Rosario."
+  },
+  {
+   "mrgid": 8364,
+   "name": "Santa Cruz de Tenerife",
+   "lat": 28.4919087,
+   "lon": -16.2177802,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2023-17072",
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-7617"
+   ],
+   "source_quote": "Puerto de Santa Cruz de Tenerife."
+  },
+  {
+   "mrgid": 8416,
+   "name": "Castries Port",
+   "lat": 14.0146414,
+   "lon": -60.999485,
+   "position_kind": "bay",
+   "source_urls": [
+    "https://customs.gov.lc/uploads/customs_control_and_management_act_cap_15_05_f1ec58be23.pdf"
+   ],
+   "source_quote": "(a) Castries and Vieux-Fort (A) for the boarding and clearance of vessels 8:00am – 12 noon and 1:00pm – 4:00pm daily"
+  },
+  {
+   "mrgid": 8416,
+   "name": "Marigot Bay Marina",
+   "lat": 13.9657467,
+   "lon": -61.0259824,
+   "position_kind": "marina",
+   "source_urls": [
+    "https://customs.gov.lc/uploads/customs_control_and_management_act_cap_15_05_f1ec58be23.pdf"
+   ],
+   "source_quote": "(iii) Marigot Bay Marina (A) for the boarding and clearance of vessels"
+  },
+  {
+   "mrgid": 8416,
+   "name": "Rodney Bay Marina",
+   "lat": 14.0754093,
+   "lon": -60.9482688,
+   "position_kind": "marina",
+   "source_urls": [
+    "https://customs.gov.lc/uploads/customs_control_and_management_act_cap_15_05_f1ec58be23.pdf"
+   ],
+   "source_quote": "(ii) Rodney Bay Marina (A) for the boarding and clearance of vessels"
+  },
+  {
+   "mrgid": 8416,
+   "name": "Soufriere",
+   "lat": 13.8541053,
+   "lon": -61.0585879,
+   "position_kind": "town",
+   "source_urls": [
+    "https://customs.gov.lc/uploads/customs_control_and_management_act_cap_15_05_f1ec58be23.pdf"
+   ],
+   "source_quote": "appointed as a customs port called Port of Soufrière Bay"
+  },
+  {
+   "mrgid": 8416,
+   "name": "Vieux Fort",
+   "lat": 13.7277133,
+   "lon": -60.9527504,
+   "position_kind": "town",
+   "source_urls": [
+    "https://customs.gov.lc/uploads/customs_control_and_management_act_cap_15_05_f1ec58be23.pdf"
+   ],
+   "source_quote": "(a) Castries and Vieux-Fort (A) for the boarding and clearance of vessels"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Afareaitu",
+   "lat": -17.5515716,
+   "lon": -149.7933781,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Moorea (Afareaitu)"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Atuona",
+   "lat": -9.8037347,
+   "lon": -139.0425737,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Hiva Oa (Atuona)"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Fare",
+   "lat": -16.7144288,
+   "lon": -151.0349384,
+   "position_kind": "quay",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Huahine (Fare)"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Hakahau",
+   "lat": -9.3658815,
+   "lon": -140.0510096,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Ua Pou (Hakahau)"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Papeete Port",
+   "lat": -17.5282874,
+   "lon": -149.5759304,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Tahiti (Papeete)"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Port de Vaitape",
+   "lat": -16.5065205,
+   "lon": -151.7514299,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Bora Bora (Vaitape)"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Taiohae",
+   "lat": -8.9091181,
+   "lon": -140.1026186,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Nuku Hiva (Taiohae)"
+  },
+  {
+   "mrgid": 8440,
+   "name": "Uturoa",
+   "lat": -16.7298338,
+   "lon": -151.444031,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.portdepapeete.pf/sites/default/files/ce-pf-en.pdf"
+   ],
+   "source_quote": "Raiatea (Uturoa)"
+  },
+  {
+   "mrgid": 8454,
+   "name": "Mata-Utu",
+   "lat": -13.2820419,
+   "lon": -176.1740224,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.wallis-et-futuna.gouv.fr/Demarches/Espace-maritime-et-aerien/Demarches-et-consignes-a-l-attention-des-plaisanciers-et-arrivants-par-voie-maritime"
+   ],
+   "source_quote": "de Mata-Utu pour les formalités d'immigrations et douanières."
+  },
+  {
+   "mrgid": 8494,
+   "name": "Saint-Pierre",
+   "lat": 46.7789687,
+   "lon": -56.1711444,
+   "position_kind": "quay",
+   "source_urls": [
+    "https://www.douane975.fr/navigation-maritime/"
+   ],
+   "source_quote": "Vous devez prévenir le service des douanes par téléphone au minimum 20mn avant votre arrivée et vous présentez au quai de la douane à Saint-Pierre ou au quai de Miquelon pour :"
+  },
+  {
+   "mrgid": 8495,
+   "name": "Anse Marcel",
+   "lat": 18.1117536,
+   "lon": -63.0386846,
+   "position_kind": "town",
+   "source_urls": [
+    "https://douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Anse Marcel Marina Capitainerie"
+  },
+  {
+   "mrgid": 8495,
+   "name": "Marigot",
+   "lat": 18.0668544,
+   "lon": -63.0848869,
+   "position_kind": "town",
+   "source_urls": [
+    "https://douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Marina Marigot Gare maritime Baie de la potence"
+  },
+  {
+   "mrgid": 33177,
+   "name": "Deshaies",
+   "lat": 16.3061627,
+   "lon": -61.7938974,
+   "position_kind": "town",
+   "source_urls": [
+    "https://douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Mairie de Deshaies Service portuaire"
+  },
+  {
+   "mrgid": 33177,
+   "name": "Gourbeyre",
+   "lat": 15.9829595,
+   "lon": -61.7160124,
+   "position_kind": "marina",
+   "source_urls": [
+    "https://douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Gourbeyre SAS Sud Ancrage Capitainerie Marina Rivière Sens"
+  },
+  {
+   "mrgid": 33177,
+   "name": "Pointe-à-Pitre",
+   "lat": 16.219803,
+   "lon": -61.5242666,
+   "position_kind": "marina",
+   "source_urls": [
+    "https://douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Pointe-à-Pitre Marina Bas du Fort Capitainerie Marina Bas du Fort"
+  },
+  {
+   "mrgid": 33177,
+   "name": "Saint-François",
+   "lat": 16.2522467,
+   "lon": -61.2672881,
+   "position_kind": "marina",
+   "source_urls": [
+    "https://douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Saint-François Capitainerie"
+  },
+  {
+   "mrgid": 33178,
+   "name": "Fort-de-France",
+   "lat": 14.5967019,
+   "lon": -61.0422072,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Port de plaisance communautaire de l’Étang Z’abricots"
+  },
+  {
+   "mrgid": 33178,
+   "name": "Le François",
+   "lat": 14.6205408,
+   "lon": -60.8896592,
+   "position_kind": "marina",
+   "source_urls": [
+    "https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Le François Capitainerie Marina - Pointe Bateau"
+  },
+  {
+   "mrgid": 33178,
+   "name": "Le Marin",
+   "lat": 14.4710778,
+   "lon": -60.870212,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Le Marin Port de plaisance Capitainerie du port (nouvelle extension)"
+  },
+  {
+   "mrgid": 33178,
+   "name": "Les Trois-Îlets",
+   "lat": 14.5577861,
+   "lon": -61.0509355,
+   "position_kind": "harbour",
+   "source_urls": [
+    "https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Trois-ilets Régie Port de Plaisance Marina de la pointe du bout"
+  },
+  {
+   "mrgid": 48952,
+   "name": "Gustavia",
+   "lat": 17.8957043,
+   "lon": -62.8508372,
+   "position_kind": "town",
+   "source_urls": [
+    "https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf"
+   ],
+   "source_quote": "Capitainerie Port Gustavia + 590-590-276-697"
+  }
+ ]
+}

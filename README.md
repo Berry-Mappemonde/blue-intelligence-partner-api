@@ -22,6 +22,7 @@ too.
 | `GET /api/marinas/near?lat=&lon=&radius_km=&limit=` | Marinas and harbours near a position (31,780, OpenStreetMap) |
 | `GET /api/ports-of-entry?country=&mrgid=` | Official ports of entry of a country (ISO2) or an EEZ (1,280 in all) |
 | `GET /api/ports-of-entry/near?lat=&lon=` | Ports of entry near a position |
+| both ports-of-entry routes with `&certified=true` | Only the ports proven by a recorded run, with their proof |
 | `GET /api/zones?q=` | The 285 EEZs (Marine Regions v12), with an optional word filter |
 | `GET /api/zones/{mrgid}` | One EEZ |
 | `GET /api/zones/at?lat=&lon=` | EEZ containing a position, or high seas |
@@ -57,6 +58,28 @@ pytest -q
 ```
 
 Not for navigation. Confirm entry formalities with the country's official sources.
+
+## Certified ports of entry
+
+Both ports-of-entry routes return a top-level `snapshot`: the date of the list they read. A port
+is `validated` only if at least one of its `source_urls` is an https link.
+
+With `certified=true`, the routes serve only the ports that a recorded, replayable run proved from
+an official source. Without it, they serve the same ports as before. Each certified port has these
+fields:
+
+| Field | Meaning |
+|---|---|
+| `certified_on` | Date of the run that proved the port |
+| `source_quote` | Exact words of the official source that name this port |
+| `source_urls` | The page that holds the quote, at least one https link |
+| `position_kind` | What the position is: harbour, quay, marina, town or bay |
+
+A port that is missing from the answer is unknown, not closed.
+
+```
+curl -sS "https://api.blueintelligence.online/api/ports-of-entry/near?lat=-17.54&lon=-149.57&certified=true"
+```
 
 ## License
 
