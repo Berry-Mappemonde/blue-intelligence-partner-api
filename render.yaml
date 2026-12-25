@@ -4,7 +4,9 @@ services:
   - type: web
     name: blue-intelligence-partner-api
     runtime: python
-    plan: free
+    # The paid plan the live service runs on. Never `free`: a free service sleeps after
+    # 15 minutes without a request, and the next caller waits about a minute.
+    plan: 0.5c-512mb
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn server.app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
