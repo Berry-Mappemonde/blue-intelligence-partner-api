@@ -7,11 +7,21 @@ The partner API is live in production.
 | Base URL | `https://api.blueintelligence.online` |
 | Process | One process, `uvicorn server.app:app`, serves `/api/` and the agentic website (`site/`) at `/` |
 | Host | Render web service `blue-intelligence-partner-api` |
+| Plan | `0.5c-512mb`, paid (formerly named `starter`), since 6 December 2026 |
 
 Agent sites reach the API and the website on this same HTTPS origin.
 
 `render.yaml` holds the service settings: build `pip install -r requirements.txt`, start
 `uvicorn server.app:app --host 0.0.0.0 --port $PORT`, health check `/api/health`.
+
+Keep the service on a paid plan. A free Render service sleeps after 15 minutes without a
+request and needs about a minute to wake up, while the apps that read this API give up after a
+few seconds. On the paid plan it stays awake: on 25 December 2026, after 5 h 44 min without any
+request, the first two calls took 12 and 23 ms on the server.
+
+No Render Blueprint reads `render.yaml` (checked on 25 December 2026). Render takes the live
+settings from its dashboard, so change them there and copy them here. On that date the live
+service had no health check path.
 
 On 7 December 2026, `api.blueintelligence.online` was a CNAME to
 `blue-intelligence-partner-api.onrender.com`. `GET /api/health` on both names returned
